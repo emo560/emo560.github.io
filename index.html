@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>私人密码生成箱</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;padding:20px;font-size:14px}
+.box{max-width:360px;margin:0 auto}
+h2{text-align:center;margin-bottom:15px}
+input{width:100%;padding:12px;margin:8px 0;background:#222;border:1px #444 solid;color:#fff;border-radius:8px}
+button{width:100%;padding:12px;margin:8px 0;background:#007aff;border:none;color:#fff;border-radius:8px;font-weight:bold}
+#res{background:#222;padding:15px;border-radius:8px;margin:10px 0;color:#4cd9ff;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>私人密码生成箱</h2>
+<input id="udid" placeholder="输入UDID（可不填）">
+<input id="len" value="16" placeholder="密码长度">
+<button onclick="gen()">生成密码</button>
+<div id="res">密码：</div>
+<button onclick="copy()">复制密码</button>
+</div>
+<script>
+let pwd='';
+const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+function gen(){
+let u=document.getElementById('udid').value.trim();
+let l=parseInt(document.getElementById('len').value);
+pwd='';for(let i=0;i<l;i++)pwd+=c[Math.floor(Math.random()*c.length)];
+document.getElementById('res').innerText='密码：'+pwd;
+}
+function copy(){
+if(!pwd)return alert('先生成密码');
+navigator.clipboard.writeText(pwd).then(()=>alert('复制成功'));
+}
+</script>
+</body>
+</html>
